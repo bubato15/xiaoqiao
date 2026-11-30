@@ -56,8 +56,8 @@ describe("practice topics", () => {
   });
 
   it("HSK 1 3.0 topic has lessons with words, sentences, and choice exercises", () => {
-    expect(HSK1_30_TOPIC.lessons?.length).toBe(2);
-    const [lesson1, lesson2] = HSK1_30_TOPIC.lessons!;
+    expect(HSK1_30_TOPIC.lessons?.length).toBe(3);
+    const [lesson1, lesson2, lesson3] = HSK1_30_TOPIC.lessons!;
 
     expect(lesson1.title).toBe("Bài 1 – AI小语，你好！");
     expect(lesson1.words.length).toBe(12);
@@ -71,7 +71,13 @@ describe("practice topics", () => {
     expect(lesson2.viToZhExercises?.length).toBe(10);
     expect(lesson2.zhToViExercises?.length).toBe(10);
 
-    for (const lesson of [lesson1, lesson2]) {
+    expect(lesson3.title).toBe("Bài 3 – 我是中国人");
+    expect(lesson3.words.length).toBe(17);
+    expect(lesson3.fillInBlankExercises?.length).toBe(10);
+    expect(lesson3.viToZhExercises?.length).toBe(10);
+    expect(lesson3.zhToViExercises?.length).toBe(10);
+
+    for (const lesson of [lesson1, lesson2, lesson3]) {
       const allExercises = [
         ...(lesson.fillInBlankExercises || []),
         ...(lesson.viToZhExercises || []),
