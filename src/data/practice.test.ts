@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { fromPinyin } from "../lib/speech/sandhi";
-import { CANTEEN_TOPIC, FACTORY_TOPIC, PRACTICE_TOPICS, HSK1_30_TOPIC, FACTORY_REVIEW_LESSON } from "./practice";
+import {
+  CANTEEN_TOPIC,
+  FACTORY_MAIN_TOPIC,
+  FACTORY_TOPIC,
+  OFFICE_IT_TOPIC,
+  PRACTICE_TOPICS,
+  HSK1_30_TOPIC,
+  FACTORY_REVIEW_LESSON,
+} from "./practice";
 
 const REQUIRED_39_WORDS = [
   "公司", "部门", "生产部", "仓库部", "人事部", "财务部", "技术部", "经理", "总经理",
@@ -121,5 +129,26 @@ describe("practice topics", () => {
       expect(pinyinParts.length, `Length mismatch in sentence: ${s.hanzi}`).toBe(hanziCount);
       expect(() => fromPinyin(s.hanzi, s.pinyin)).not.toThrow();
     }
+  });
+
+  it("includes Office IT (Tin học văn phòng) sub-lesson in factory topic with all requested words", () => {
+    const requestedWords = [
+      "台式电脑", "笔记本电脑", "键盘", "鼠标", "屏幕", "放大", "打印机", "文件夹", "网络", "下载",
+      "打开", "保存", "删除", "编辑", "打印", "复制", "粘贴", "剪切", "输入", "输出",
+      "上传", "重启", "修改模板", "登录", "注销", "调整行距", "双击", "缩小", "左击", "拖动",
+      "滚动", "选择", "排版", "插入", "替换", "格式化", "撤销", "恢复", "调整", "翻页",
+      "新建", "打开文件", "保存文件", "压缩文件", "解压文件", "文件路径", "上传文件",
+    ];
+    const officeLesson = FACTORY_MAIN_TOPIC.lessons?.find((l) => l.id === "tin-hoc-van-phong");
+    expect(officeLesson).toBeDefined();
+    expect(officeLesson?.title).toBe("Tin học văn phòng");
+    expect(OFFICE_IT_TOPIC.words.length).toBe(requestedWords.length);
+
+    const officeHanzi = new Set(OFFICE_IT_TOPIC.words.map((w) => w.hanzi));
+    for (const word of requestedWords) {
+      expect(officeHanzi.has(word), `Missing word: ${word}`).toBe(true);
+    }
+    expect(OFFICE_IT_TOPIC.sentences.length).toBeGreaterThanOrEqual(10);
+    expect(OFFICE_IT_TOPIC.writingExercises?.length).toBeGreaterThanOrEqual(5);
   });
 });

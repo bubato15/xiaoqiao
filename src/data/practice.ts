@@ -759,6 +759,7 @@ export const WELFARE_TOPIC: PracticeTopic = {
 
 import { HSK1_30_TOPIC } from "./hsk1-30-practice";
 import { FACTORY_REVIEW_LESSON } from "./factory-review-practice";
+import { OFFICE_IT_TOPIC } from "./office-it-practice";
 
 export const FACTORY_MAIN_TOPIC: PracticeTopic = {
   id: "cong-xuong",
@@ -766,31 +767,35 @@ export const FACTORY_MAIN_TOPIC: PracticeTopic = {
   chineseTitle: "工厂汉语",
   tag: "Chuyên đề thực chiến",
   description:
-    "Bộ bài tập toàn diện tiếng Trung trong môi trường sản xuất, nhà máy: Cơ cấu vận hành, nhà ăn & đời sống, tuyển dụng xin việc và chế độ phúc lợi.",
+    "Bộ bài tập toàn diện tiếng Trung trong môi trường sản xuất, nhà máy: Cơ cấu vận hành, nhà ăn & đời sống, tuyển dụng xin việc, chế độ phúc lợi và tin học văn phòng.",
   icon: "🏭",
   categories: [
     "Cơ cấu & Vận hành",
     "Đồ ăn công xưởng",
     "Bằng cấp & Xin việc",
     "Chế độ & Phúc lợi",
+    "Tin học văn phòng",
   ],
   words: [
     ...FACTORY_TOPIC.words,
     ...CANTEEN_TOPIC.words,
     ...RECRUITMENT_TOPIC.words,
     ...WELFARE_TOPIC.words,
+    ...OFFICE_IT_TOPIC.words,
   ],
   sentences: [
     ...FACTORY_TOPIC.sentences,
     ...CANTEEN_TOPIC.sentences,
     ...RECRUITMENT_TOPIC.sentences,
     ...WELFARE_TOPIC.sentences,
+    ...OFFICE_IT_TOPIC.sentences,
   ],
   writingExercises: [
     ...(FACTORY_TOPIC.writingExercises || []),
     ...(CANTEEN_TOPIC.writingExercises || []),
     ...(RECRUITMENT_TOPIC.writingExercises || []),
     ...(WELFARE_TOPIC.writingExercises || []),
+    ...(OFFICE_IT_TOPIC.writingExercises || []),
   ],
   lessons: [
     {
@@ -841,11 +846,23 @@ export const FACTORY_MAIN_TOPIC: PracticeTopic = {
       sentences: WELFARE_TOPIC.sentences,
       writingExercises: WELFARE_TOPIC.writingExercises,
     },
+    {
+      id: OFFICE_IT_TOPIC.id,
+      title: OFFICE_IT_TOPIC.title,
+      chineseTitle: OFFICE_IT_TOPIC.chineseTitle,
+      tag: OFFICE_IT_TOPIC.tag,
+      description: OFFICE_IT_TOPIC.description,
+      icon: OFFICE_IT_TOPIC.icon,
+      categories: OFFICE_IT_TOPIC.categories,
+      words: OFFICE_IT_TOPIC.words,
+      sentences: OFFICE_IT_TOPIC.sentences,
+      writingExercises: OFFICE_IT_TOPIC.writingExercises,
+    },
     FACTORY_REVIEW_LESSON,
   ],
 };
 
-export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON };
+export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON, OFFICE_IT_TOPIC };
 
 export const PRACTICE_TOPICS: PracticeTopic[] = [
   FACTORY_MAIN_TOPIC,
@@ -861,6 +878,7 @@ export function findTopic(id: string): PracticeTopic | undefined {
     "do-an-cong-xuong": CANTEEN_TOPIC,
     "bang-cap-xin-viec": RECRUITMENT_TOPIC,
     "che-do-phuc-loi": WELFARE_TOPIC,
+    "tin-hoc-van-phong": OFFICE_IT_TOPIC,
   };
   return legacyMap[id];
 }
