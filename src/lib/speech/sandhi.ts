@@ -61,7 +61,9 @@ export function fromPinyin(text: string, numeric: string): Syllable[] {
   const surface = citation.map((t, i): Tone => {
     const next = citation[i + 1];
     if (hanzi[i] === "不" && t === 4 && next === 4) return 2;
-    if (hanzi[i] === "一" && t === 1 && next !== undefined && next !== 0) return next === 4 ? 2 : 4;
+    // Ordinal 一 (第一台, 第一次) keeps tone 1.
+    if (hanzi[i] === "一" && hanzi[i - 1] !== "第" && t === 1 && next !== undefined && next !== 0)
+      return next === 4 ? 2 : 4;
     return t;
   });
 

@@ -60,6 +60,7 @@ describe("fromPinyin", () => {
     expect(fromPinyin("一起", "yi1 qi3").map((s) => s.surface)).toEqual([4, 3]);
     expect(fromPinyin("一个", "yi1 ge4").map((s) => s.surface)).toEqual([2, 4]);
     expect(fromPinyin("一", "yi1").map((s) => s.surface)).toEqual([1]);
+    expect(fromPinyin("第一台", "di4 yi1 tai2").map((s) => s.surface)).toEqual([4, 1, 2]);
     expect(fromPinyin("水果", "shui3 guo3").map((s) => s.surface)).toEqual([2, 3]);
   });
 

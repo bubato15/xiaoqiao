@@ -43,6 +43,23 @@ export interface ChoiceExercise {
   explanation?: string;
 }
 
+export interface DialogueLine {
+  speaker: "A" | "B";
+  hanzi: string;
+  pinyin: string;
+  vi: string;
+}
+
+/** A two-person conversation the learner can read, listen to and role-play. */
+export interface PracticeDialogue {
+  id: string;
+  title: string;
+  chineseTitle: string;
+  /** Who each speaker is, shown in Vietnamese. */
+  roles: { A: string; B: string };
+  lines: DialogueLine[];
+}
+
 export interface PracticeLesson {
   id: string;
   title: string;
@@ -57,6 +74,7 @@ export interface PracticeLesson {
   fillInBlankExercises?: ChoiceExercise[];
   viToZhExercises?: ChoiceExercise[];
   zhToViExercises?: ChoiceExercise[];
+  dialogues?: PracticeDialogue[];
 }
 
 export interface PracticeTopic {
@@ -760,6 +778,7 @@ export const WELFARE_TOPIC: PracticeTopic = {
 import { HSK1_30_TOPIC } from "./hsk1-30-practice";
 import { FACTORY_REVIEW_LESSON } from "./factory-review-practice";
 import { OFFICE_IT_TOPIC } from "./office-it-practice";
+import { SMT_DIALOGUE_LESSONS } from "./smt-dialogue-practice";
 
 export const FACTORY_MAIN_TOPIC: PracticeTopic = {
   id: "cong-xuong",
@@ -858,11 +877,12 @@ export const FACTORY_MAIN_TOPIC: PracticeTopic = {
       sentences: OFFICE_IT_TOPIC.sentences,
       writingExercises: OFFICE_IT_TOPIC.writingExercises,
     },
+    ...SMT_DIALOGUE_LESSONS,
     FACTORY_REVIEW_LESSON,
   ],
 };
 
-export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON, OFFICE_IT_TOPIC };
+export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON, OFFICE_IT_TOPIC, SMT_DIALOGUE_LESSONS };
 
 export const PRACTICE_TOPICS: PracticeTopic[] = [
   FACTORY_MAIN_TOPIC,

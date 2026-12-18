@@ -94,3 +94,36 @@ export function speak(text: string, voice?: SpeechSynthesisVoice, rate = 0.85) {
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
+
+/** A second standard Chinese voice, so the two people in a dialogue sound different. */
+export function partnerVoice(): SpeechSynthesisVoice | undefined {
+  const main = bestVoice();
+  return chineseVoices().find((v) => v !== main && !REGIONAL.test(`${v.lang} ${v.name}`));
+}
+
+/**
+ * Speaks lines back to back. `onLine` reports the index of the line that starts,
+ * then -1 once the last line ends.
+ */
+export function speakSequence(
+  lines: { text: string; voice?: SpeechSynthesisVoice }[],
+  onLine?: (index: number) => void,
+  rate = 0.85,
+) {
+  if (!canSpeak() || lines.length === 0) return;
+  speechSynthesis.cancel();
+  lines.forEach((line, i) => {
+    const u = new SpeechSynthesisUtterance(line.text);
+    const chosen = line.voice ?? bestVoice();
+    u.lang = chosen?.lang ?? "zh-CN";
+    u.rate = rate;
+    if (chosen) u.voice = chosen;
+    u.onstart = () => onLine?.(i);
+    if (i === lines.length - 1) u.onend = () => onLine?.(-1);
+    speechSynthesis.speak(u);
+  });
+}
+
+export function stopSpeaking() {
+  if (canSpeak()) speechSynthesis.cancel();
+}

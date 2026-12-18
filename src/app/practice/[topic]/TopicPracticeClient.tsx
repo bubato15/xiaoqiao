@@ -20,9 +20,11 @@ import { SentenceReflexMode } from "@/components/practice/SentenceReflexMode";
 import { WordSpeakMode } from "@/components/practice/WordSpeakMode";
 import { WritingExerciseMode } from "@/components/practice/WritingExerciseMode";
 import { ChoiceExerciseMode } from "@/components/practice/ChoiceExerciseMode";
+import { DialogueMode } from "@/components/practice/DialogueMode";
 import { Calibration } from "@/components/Calibration";
 
 type TabId =
+  | "dialogue"
   | "fill-in-blank"
   | "vi-to-zh"
   | "zh-to-vi"
@@ -57,9 +59,11 @@ export function TopicPracticeClient({ topic }: { topic: PracticeTopic }) {
   const hasZhToVi =
     !!activeLesson?.zhToViExercises && activeLesson.zhToViExercises.length > 0;
   const hasSpecialExercises = hasFillInBlank || hasViToZh || hasZhToVi;
+  const hasDialogues = !!activeLesson?.dialogues && activeLesson.dialogues.length > 0;
 
   // Set default tab
   const [currentTab, setCurrentTab] = useState<TabId>(() => {
+    if (hasDialogues) return "dialogue";
     return hasSpecialExercises ? "fill-in-blank" : "flashcard";
   });
 
@@ -103,7 +107,9 @@ export function TopicPracticeClient({ topic }: { topic: PracticeTopic }) {
   const handleSelectLesson = (lessonId: string | null) => {
     setSelectedLessonId(lessonId);
     const target = topic.lessons?.find((l) => l.id === lessonId);
-    if (target?.fillInBlankExercises && target.fillInBlankExercises.length > 0) {
+    if (target?.dialogues && target.dialogues.length > 0) {
+      setCurrentTab("dialogue");
+    } else if (target?.fillInBlankExercises && target.fillInBlankExercises.length > 0) {
       setCurrentTab("fill-in-blank");
     } else {
       setCurrentTab("flashcard");
@@ -112,6 +118,15 @@ export function TopicPracticeClient({ topic }: { topic: PracticeTopic }) {
 
   // Build tabs dynamically based on available exercises
   const tabs: { id: TabId; label: string; icon: string; count?: number }[] = [];
+
+  if (hasDialogues) {
+    tabs.push({
+      id: "dialogue",
+      label: "Hội thoại 2 người",
+      icon: "🗣️",
+      count: activeLesson.dialogues?.reduce((n, d) => n + d.lines.length, 0),
+    });
+  }
 
   if (hasFillInBlank) {
     tabs.push({
@@ -376,6 +391,11 @@ export function TopicPracticeClient({ topic }: { topic: PracticeTopic }) {
 
       {/* Active Tab Content */}
       <div className="mt-4">
+        {/* Two-person dialogue: read, listen and role-play */}
+        {currentTab === "dialogue" && activeLesson?.dialogues && (
+          <DialogueMode key={activeLesson.id} dialogues={activeLesson.dialogues} />
+        )}
+
         {/* Special Exercise 1: Chọn từ còn thiếu có đáp án A, B, C, D viết bằng chữ Hán */}
         {currentTab === "fill-in-blank" && activeLesson?.fillInBlankExercises && (
           <ChoiceExerciseMode

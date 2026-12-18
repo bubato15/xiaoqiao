@@ -8,6 +8,7 @@ import {
   PRACTICE_TOPICS,
   HSK1_30_TOPIC,
   FACTORY_REVIEW_LESSON,
+  SMT_DIALOGUE_LESSONS,
 } from "./practice";
 
 const REQUIRED_39_WORDS = [
@@ -150,5 +151,34 @@ describe("practice topics", () => {
     }
     expect(OFFICE_IT_TOPIC.sentences.length).toBeGreaterThanOrEqual(10);
     expect(OFFICE_IT_TOPIC.writingExercises?.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("adds three two-person SMT dialogues as separate factory sub-lessons", () => {
+    expect(SMT_DIALOGUE_LESSONS.length).toBe(3);
+    const lessonIds = FACTORY_MAIN_TOPIC.lessons?.map((l) => l.id) ?? [];
+    const sentenceIds = new Set<number>();
+    for (const lesson of SMT_DIALOGUE_LESSONS) {
+      expect(lessonIds).toContain(lesson.id);
+      expect(lesson.dialogues?.length).toBe(1);
+      const dialogue = lesson.dialogues![0];
+      expect(dialogue.lines.length).toBe(6);
+      // Speakers take turns, starting with A.
+      dialogue.lines.forEach((line, i) => expect(line.speaker).toBe(i % 2 === 0 ? "A" : "B"));
+      for (const line of dialogue.lines) {
+        expect(() => fromPinyin(line.hanzi, line.pinyin), line.hanzi).not.toThrow();
+      }
+      // Each line doubles as a reflex sentence with the same text.
+      expect(lesson.sentences.map((s) => s.hanzi)).toEqual(dialogue.lines.map((l) => l.hanzi));
+      for (const s of lesson.sentences) {
+        expect(sentenceIds.has(s.id)).toBe(false);
+        sentenceIds.add(s.id);
+        expect(() => fromPinyin(s.hanzi, s.pinyin)).not.toThrow();
+      }
+      for (const w of lesson.words) {
+        expect(w.category && lesson.categories.includes(w.category), w.hanzi).toBe(true);
+        expect(() => fromPinyin(w.hanzi, w.pinyin), w.hanzi).not.toThrow();
+      }
+      expect(lesson.writingExercises?.length).toBeGreaterThanOrEqual(3);
+    }
   });
 });
