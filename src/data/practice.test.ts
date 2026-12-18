@@ -9,6 +9,7 @@ import {
   HSK1_30_TOPIC,
   FACTORY_REVIEW_LESSON,
   SMT_DIALOGUE_LESSONS,
+  ELECTRONICS_DIALOGUE_LESSONS,
 } from "./practice";
 
 const REQUIRED_39_WORDS = [
@@ -153,11 +154,12 @@ describe("practice topics", () => {
     expect(OFFICE_IT_TOPIC.writingExercises?.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("adds three two-person SMT dialogues as separate factory sub-lessons", () => {
+  it("adds two-person SMT and electronics-factory dialogues as separate factory sub-lessons", () => {
     expect(SMT_DIALOGUE_LESSONS.length).toBe(3);
+    expect(ELECTRONICS_DIALOGUE_LESSONS.length).toBe(3);
     const lessonIds = FACTORY_MAIN_TOPIC.lessons?.map((l) => l.id) ?? [];
     const sentenceIds = new Set<number>();
-    for (const lesson of SMT_DIALOGUE_LESSONS) {
+    for (const lesson of [...SMT_DIALOGUE_LESSONS, ...ELECTRONICS_DIALOGUE_LESSONS]) {
       expect(lessonIds).toContain(lesson.id);
       expect(lesson.dialogues?.length).toBe(1);
       const dialogue = lesson.dialogues![0];

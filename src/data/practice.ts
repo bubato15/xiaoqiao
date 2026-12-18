@@ -779,6 +779,7 @@ import { HSK1_30_TOPIC } from "./hsk1-30-practice";
 import { FACTORY_REVIEW_LESSON } from "./factory-review-practice";
 import { OFFICE_IT_TOPIC } from "./office-it-practice";
 import { SMT_DIALOGUE_LESSONS } from "./smt-dialogue-practice";
+import { ELECTRONICS_DIALOGUE_LESSONS } from "./electronics-dialogue-practice";
 
 export const FACTORY_MAIN_TOPIC: PracticeTopic = {
   id: "cong-xuong",
@@ -878,11 +879,12 @@ export const FACTORY_MAIN_TOPIC: PracticeTopic = {
       writingExercises: OFFICE_IT_TOPIC.writingExercises,
     },
     ...SMT_DIALOGUE_LESSONS,
+    ...ELECTRONICS_DIALOGUE_LESSONS,
     FACTORY_REVIEW_LESSON,
   ],
 };
 
-export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON, OFFICE_IT_TOPIC, SMT_DIALOGUE_LESSONS };
+export { HSK1_30_TOPIC, FACTORY_REVIEW_LESSON, OFFICE_IT_TOPIC, SMT_DIALOGUE_LESSONS, ELECTRONICS_DIALOGUE_LESSONS };
 
 export const PRACTICE_TOPICS: PracticeTopic[] = [
   FACTORY_MAIN_TOPIC,
